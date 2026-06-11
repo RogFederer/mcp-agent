@@ -1,0 +1,11 @@
+-r requirements.txt
+
+# 自动化测试
+pytest>=8,<10
+pytest-asyncio>=0.25,<2
+pytest-cov>=6,<8
+
+# 代码格式和静态检查
+ruff>=0.9,<1
+mypy>=1.14,<2
+types-PyYAML>=6,<7

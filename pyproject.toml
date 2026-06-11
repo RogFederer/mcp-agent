@@ -1,0 +1,76 @@
+[build-system]
+requires = ["setuptools>=75", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "mcp-agent"
+version = "0.1.0"
+description = "城市出行 AI Agent — 基于 MCP 和 Function Calling 的智能出行助手"
+readme = "README.md"
+requires-python = ">=3.12"
+license = { text = "MIT" }
+authors = [{ name = "Haoran Yin" }]
+dependencies = [
+    "mcp[cli]>=1.25,<2",
+    "openai>=1.68,<3",
+    "pydantic>=2,<3",
+    "pydantic-settings>=2,<3",
+    "python-dotenv>=1,<2",
+    "PyYAML>=6,<7",
+    "jsonschema>=4,<5",
+    "httpx>=0.27,<1",
+    "tenacity>=9,<10",
+    "aiosqlite>=0.20,<1",
+    "typer>=0.15,<1",
+    "rich>=13,<15",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8,<10",
+    "pytest-asyncio>=0.25,<2",
+    "pytest-cov>=6,<8",
+    "ruff>=0.9,<1",
+    "mypy>=1.14,<2",
+    "types-PyYAML>=6,<7",
+]
+
+[project.scripts]
+mcp-agent = "mcp_agent.main:app"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.ruff]
+target-version = "py312"
+line-length = 100
+src = ["src"]
+exclude = [".venv", ".git", "__pycache__"]
+
+[tool.ruff.lint]
+select = [
+    "E",   # pycodestyle errors
+    "W",   # pycodestyle warnings
+    "F",   # pyflakes
+    "I",   # isort
+    "B",   # flake8-bugbear
+    "C4",  # flake8-comprehensions
+    "UP",  # pyupgrade
+]
+
+[tool.ruff.lint.isort]
+known-first-party = ["mcp_agent"]
+
+[tool.mypy]
+python_version = "3.12"
+strict = true
+warn_return_any = true
+warn_unused_configs = true
+disallow_untyped_defs = true
+exclude = ["tests"]
+
+[tool.pytest.ini_options]
+minversion = "8.0"
+asyncio_mode = "auto"
+testpaths = ["tests"]
+pythonpath = ["src"]

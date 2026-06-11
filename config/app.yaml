@@ -1,0 +1,11 @@
+agent:
+  max_loop_iterations: 30  # 每轮用户输入的 LLM 调用上限（独立计数）
+  tool_timeout: 30.0
+  approval_mode: normal  # normal | strict | permissive
+
+logging:
+  level: INFO
+
+memory:
+  db_path: data/mcp_agent.db
+  max_session_messages: 100

@@ -1,0 +1,12 @@
+# MCP Server 连接配置
+# ${VAR_NAME} 会在加载时自动替换为对应的环境变量值
+
+servers:
+  amap:
+    enabled: ${AMAP_MCP_ENABLED}
+    name: "高德地图"
+    transport: streamable-http
+    url: "${AMAP_MCP_BASE_URL}?key=${AMAP_API_KEY}"
+    timeout: ${AMAP_MCP_TIMEOUT_SECONDS}
+    retry: 3
+    namespace: ${AMAP_MCP_NAMESPACE}
