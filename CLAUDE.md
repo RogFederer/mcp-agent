@@ -69,6 +69,13 @@ mcp-agent/               # 项目根目录（D:\AI_Agent\mcp-agent）
   mcp-agent doctor         # 环境诊断
   ```
 
+### Git 提交规范
+
+- **每次代码更新后必须 git commit**，不累积多个改动再一次提交
+- **commit message 不超过 25 字**，中文简洁描述改动内容
+- 示例：`修复侧边栏会话覆盖问题`、`添加工具列表弹窗`
+- 提交前确保 ruff check + mypy + pytest 全部通过
+
 ### 完成验证文档
 
 **每个 Phase 完成后，必须创建 `docs/phase-X-verification.md`**，记录：
